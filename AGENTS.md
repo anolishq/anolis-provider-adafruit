@@ -23,9 +23,7 @@ Per-repo conventions for coding agents.
     CircuitPython driver conventions and importing nothing from the provider, with a test enforcing that. There is
     none yet.
   - A workaround for an Adafruit driver bug links the upstream issue in a comment, and a test that calls the driver
-    directly pins the bug and links the same issue (`test_the_shtc3_driver_*` in `tests/test_sht.py`, for one). The
-    Raspberry Pi platform libraries in `pyproject.toml` are such a workaround, pinned by
-    `test_the_drivers_need_the_pi_platform_libraries`; drop them when it fails.
+    directly pins the bug and links the same issue (`test_the_shtc3_driver_*` in `tests/test_sht.py`, for one).
   - Filing an upstream issue or pull request is public and made under the maintainer's account. An agent drafts it,
     with a reproduction that uses only Adafruit's driver, and files it only with explicit approval, one at a time.
 - **Mock mode runs the real driver.** The fake bus emulates the chip's registers; never stub the driver itself.
@@ -47,9 +45,12 @@ Per-repo conventions for coding agents.
   misses it passes `--version` and fails on the first driver construction, and only the harness against the frozen
   binary catches it. `board_imports.json` is read only by `import board`, which nothing on the provider's path does;
   the spec collects it as a precaution, and no test shows whether it is there.
-- On a Raspberry Pi, Blinka's `digitalio` and `pwmio` need `gpiod` and the Pi PWM library, which the drivers load for
-  type hints. The CI runners are not Pis, so `tests/test_platform.py` and the frozen job force Blinka's board
-  detection (`BLINKA_FORCECHIP`, `BLINKA_FORCEBOARD`) to a Pi 4 and a Pi 5.
+- The provider depends on neither `gpiod` nor the Pi PWM library: from Blinka 10.3 the drivers load on a Pi without
+  them (10.1 raised for them when a driver imported `digitalio` or `pwmio` for type hints). The CI runners are not
+  Pis, so `tests/test_platform.py` and the frozen job force Blinka's board detection (`BLINKA_FORCECHIP`,
+  `BLINKA_FORCEBOARD`) to a Pi 4 and a Pi 5, and `test_neither_pi_platform_library_is_installed` keeps that run free of
+  both libraries. To check one is really absent, uninstall it: since Blinka 10.3, `sys.modules[name] = None` does not
+  stand in for a missing library that is installed.
 - `anolis-provider-sdk` is pinned by commit in `pyproject.toml` until it is published.
 - Release binaries link the build runner's glibc (Ubuntu 24.04: 2.39).
 - When running a mutation check, disable bytecode (`PYTHONDONTWRITEBYTECODE=1`).
