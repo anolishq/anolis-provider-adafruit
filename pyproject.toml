@@ -15,23 +15,12 @@ dependencies = [
     "adafruit-circuitpython-sht4x>=1.0,<2",
     "adafruit-circuitpython-shtc3>=1.1,<2",
     "adafruit-extended-bus>=1.0,<2",
-    # Blinka's platform libraries for the Raspberry Pi, which Blinka does not
-    # declare. On a Pi, importing digitalio needs gpiod and importing pwmio
-    # needs the Pi PWM library, or Blinka raises RuntimeError. The drivers
-    # import them for type hints alone, unguarded or guarded against ImportError
-    # only, so without these:
-    # - on a Pi 4 the BME280 and the PCA9685 (through adafruit_bus_device) do
-    #   not load, for want of gpiod;
-    # - on a Pi 5 adafruit_motor does not load, for want of the Pi PWM library.
-    # Reported upstream:
-    # https://github.com/adafruit/Adafruit_CircuitPython_BME280/issues/72
-    # https://github.com/adafruit/Adafruit_CircuitPython_Motor/issues/80
-    # https://github.com/adafruit/Adafruit_CircuitPython_BusDevice/issues/104
-    # Drop these once the drivers we use load without them. The Pi PWM library
-    # is an sdist only: it builds a small C extension, so installing on Linux
-    # needs a C compiler. The bounds are the ones Blinka asks for.
-    "gpiod>=2.2.2,<3; sys_platform == 'linux'",
-    "Adafruit-Blinka-Raspberry-Pi-PWM>=1.0.2,<2; sys_platform == 'linux'",
+    # Blinka from 10.2 loads the drivers on a Raspberry Pi without its platform
+    # libraries (gpiod, the Pi PWM library): digitalio and pwmio, which the
+    # drivers import only for type hints, load them when a pin or PWM output is
+    # made, and 10.1 loaded them on import. The provider makes neither.
+    # tests/test_platform.py runs every board on a Pi 4 and a Pi 5 without them.
+    "Adafruit-Blinka>=10.2,<11",
     "adafruit-circuitpython-bmp3xx>=1.3,<2",
     "adafruit-circuitpython-lps2x>=3,<4",
     "adafruit-circuitpython-mpu6050>=1.3,<2",

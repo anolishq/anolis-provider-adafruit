@@ -80,8 +80,9 @@ jobs:
       # or data file the freeze missed shows up here and nowhere else.
       - name: Conformance against the frozen binary
         run: ANOLIS_PROVIDER_BIN="$PWD/dist/anolis-provider-adafruit" uv run pytest -s tests/test_conformance.py
-      # Blinka loads Pi-only platform libraries that this runner never needs;
-      # forcing its board detection checks the binary bundles them.
+      # Forcing Blinka's board detection runs its Raspberry Pi code paths in the
+      # binary, which carries neither Pi platform library (gpiod, the Pi PWM
+      # library): every board must still load.
       - name: Conformance against the frozen binary as a Raspberry Pi 4 and 5
         run: |
           export ANOLIS_PROVIDER_BIN="$PWD/dist/anolis-provider-adafruit"
