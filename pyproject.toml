@@ -15,11 +15,12 @@ dependencies = [
     "adafruit-circuitpython-sht4x>=1.0,<2",
     "adafruit-circuitpython-shtc3>=1.1,<2",
     "adafruit-extended-bus>=1.0,<2",
-    # Blinka from 10.3 loads the drivers on a Raspberry Pi without its platform
-    # libraries (gpiod, the Pi PWM library), which the drivers import only for
-    # type hints; 10.1 raised for them. The provider uses no pin or PWM output.
+    # Blinka from 10.2 loads the drivers on a Raspberry Pi without its platform
+    # libraries (gpiod, the Pi PWM library): digitalio and pwmio, which the
+    # drivers import only for type hints, load them when a pin or PWM output is
+    # made, and 10.1 loaded them on import. The provider makes neither.
     # tests/test_platform.py runs every board on a Pi 4 and a Pi 5 without them.
-    "Adafruit-Blinka>=10.3,<11",
+    "Adafruit-Blinka>=10.2,<11",
     "adafruit-circuitpython-bmp3xx>=1.3,<2",
     "adafruit-circuitpython-lps2x>=3,<4",
     "adafruit-circuitpython-mpu6050>=1.3,<2",

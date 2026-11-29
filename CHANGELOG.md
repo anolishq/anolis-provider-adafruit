@@ -9,7 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - The provider no longer depends on `gpiod` or the Raspberry Pi PWM library,
-  and needs Adafruit Blinka 10.3 or later, which loads every driver on a Pi 4
+  and needs Adafruit Blinka 10.2 or later, which loads every driver on a Pi 4
   and a Pi 5 without them. Installing on Linux no longer needs a C compiler for
   the PWM library's source build.
 

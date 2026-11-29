@@ -45,12 +45,11 @@ Per-repo conventions for coding agents.
   misses it passes `--version` and fails on the first driver construction, and only the harness against the frozen
   binary catches it. `board_imports.json` is read only by `import board`, which nothing on the provider's path does;
   the spec collects it as a precaution, and no test shows whether it is there.
-- The provider depends on neither `gpiod` nor the Pi PWM library: from Blinka 10.3 the drivers load on a Pi without
-  them (10.1 raised for them when a driver imported `digitalio` or `pwmio` for type hints). The CI runners are not
-  Pis, so `tests/test_platform.py` and the frozen job force Blinka's board detection (`BLINKA_FORCECHIP`,
-  `BLINKA_FORCEBOARD`) to a Pi 4 and a Pi 5, and `test_neither_pi_platform_library_is_installed` keeps that run free of
-  both libraries. To check one is really absent, uninstall it: since Blinka 10.3, `sys.modules[name] = None` does not
-  stand in for a missing library that is installed.
+- The provider depends on neither `gpiod` nor the Pi PWM library: from Blinka 10.2 the drivers load on a Pi without
+  them, because `digitalio` and `pwmio` load them only when a pin or PWM output is made (10.1 loaded them on import).
+  The CI runners are not Pis, so `tests/test_platform.py` and the frozen job force Blinka's board detection
+  (`BLINKA_FORCECHIP`, `BLINKA_FORCEBOARD`) to a Pi 4 and a Pi 5, and `test_neither_pi_platform_library_is_installed`
+  keeps those runs free of both libraries.
 - `anolis-provider-sdk` is pinned by commit in `pyproject.toml` until it is published.
 - Release binaries link the build runner's glibc (Ubuntu 24.04: 2.39).
 - When running a mutation check, disable bytecode (`PYTHONDONTWRITEBYTECODE=1`).

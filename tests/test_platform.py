@@ -53,17 +53,16 @@ def test_every_board_is_healthy_on_a_pi(chip: str, board: str) -> None:
     assert health and all(h is None for h in health.values()), health
 
 
-@pytest.mark.parametrize(
-    ("chip", "board"),
-    [("BCM2XXX", "RASPBERRY_PI_4B"), ("BCM2712", "RASPBERRY_PI_5")],
-    ids=["pi4", "pi5"],
-)
-def test_neither_pi_platform_library_is_installed(chip: str, board: str) -> None:
+def test_neither_pi_platform_library_is_installed() -> None:
     # The provider depends on neither gpiod nor the Pi PWM library: from
-    # Blinka 10.3 every board loads on a Pi without them (Blinka 10.1 raised
-    # for them when a driver imported digitalio or pwmio for type hints). This
+    # Blinka 10.2 every board loads on a Pi without them (Blinka 10.1 loaded
+    # them when a driver imported digitalio or pwmio for type hints). This
     # environment has neither, so test_every_board_is_healthy_on_a_pi above
     # proves it; this test keeps that true.
+    installed = []
     for distribution in ("gpiod", "Adafruit-Blinka-Raspberry-Pi-PWM"):
-        with pytest.raises(importlib.metadata.PackageNotFoundError):
-            importlib.metadata.version(distribution)
+        try:
+            installed.append(f"{distribution} {importlib.metadata.version(distribution)}")
+        except importlib.metadata.PackageNotFoundError:
+            pass
+    assert not installed, installed

@@ -310,7 +310,7 @@ freeze = [
 
 [package.metadata]
 requires-dist = [
-    { name = "adafruit-blinka", specifier = ">=10.3,<11" },
+    { name = "adafruit-blinka", specifier = ">=10.2,<11" },
     { name = "adafruit-circuitpython-bme280", specifier = ">=2.6,<3" },
     { name = "adafruit-circuitpython-bmp3xx", specifier = ">=1.3,<2" },
     { name = "adafruit-circuitpython-lps2x", specifier = ">=3,<4" },
