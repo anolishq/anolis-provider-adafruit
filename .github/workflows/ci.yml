@@ -104,7 +104,7 @@ jobs:
     name: Docs
     permissions:
       contents: read
-    uses: anolishq/.github/.github/workflows/docs-check.yml@b11cc3033d90ce17a35fdcffae9bff6388542f6a # v3
+    uses: anolishq/.github/.github/workflows/docs-check.yml@eaf8f0fba954b701412486869dee2f2c66f806a2 # v3
 
   ok:
     name: ok
@@ -116,6 +116,6 @@ jobs:
       - name: Evaluate job results
         run: |
           echo "Job results: ${{ toJSON(needs.*.result) }}"
-      - uses: anolishq/.github/.github/actions/require-needs-passed@b11cc3033d90ce17a35fdcffae9bff6388542f6a # v3
+      - uses: anolishq/.github/.github/actions/require-needs-passed@eaf8f0fba954b701412486869dee2f2c66f806a2 # v3
         with:
           results: ${{ join(needs.*.result, ' ') }}
