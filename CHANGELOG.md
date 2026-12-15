@@ -17,6 +17,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   value, and puts the chip back to sleep. Such a reading still reports the
   board unavailable and is retried.
 
+### Fixed
+
+- An SHT4x reading reports only the driver's CRC failure as a failed transfer,
+  as the SHTC3 does. Any other `RuntimeError` from the reading now surfaces as a
+  provider fault instead of reporting the board unavailable and being retried.
+
 ## [0.3.0] - 2026-11-09
 
 ### Added

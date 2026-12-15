@@ -6,9 +6,10 @@ Driver: adafruit-circuitpython-sht4x.
 
 The driver's constructor only soft-resets the chip, so the board reads the
 serial number, which comes back with a CRC, to check that an SHT4x answers.
-A reading whose CRC fails raises RuntimeError in the driver; the board reports
-it as a failed transfer, so the provider retries the board rather than
-treating it as a provider fault.
+A reading whose CRC fails raises RuntimeError("Invalid CRC calculated") in the
+driver; the board reports it as a failed transfer, so the provider retries the
+board rather than treating it as a provider fault. Any other RuntimeError
+surfaces unchanged.
 
 Measurements are high precision with the heater off. The heater modes are not
 exposed: run long enough, they damage the sensor.
@@ -62,7 +63,9 @@ class SHT4x(DeviceDriver):
     def read(self, signal_ids: list[str]) -> Mapping[str, Any]:
         try:
             temperature, humidity = self._sensor.measurements
-        except RuntimeError as err:  # the driver's CRC check
+        except RuntimeError as err:
+            if str(err) != "Invalid CRC calculated":
+                raise
             raise OSError(errno.EIO, f"SHT4x reading failed its CRC: {err}") from err
         values = {"temperature": temperature, "relative_humidity": humidity}
         return {sid: float(values[sid]) for sid in signal_ids}

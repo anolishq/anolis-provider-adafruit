@@ -103,6 +103,23 @@ def test_a_reading_that_fails_its_crc_is_unavailable_and_the_board_recovers(
     assert set(p.read(d, SIGNALS)) == set(SIGNALS)
 
 
+def test_an_sht4x_reading_that_raises_another_runtime_error_is_not_taken_for_a_crc_failure() -> None:
+    class Faulty(FakeSHT4x):
+        fault: RuntimeError | None = None
+
+        def read(self, length: int) -> bytes:
+            if self.fault is not None:
+                raise self.fault
+            return super().read(length)
+
+    chip = Faulty()
+    s = SHT4x(FakeI2C({0x44: chip}), 0x44)
+    chip.fault = RuntimeError("something else went wrong")
+    with pytest.raises(RuntimeError) as raised:
+        s.read(SIGNALS)
+    assert raised.value is chip.fault
+
+
 def test_an_shtc3_left_asleep_by_an_earlier_session_is_woken() -> None:
     chip = FakeSHTC3()
     chip.asleep = True
