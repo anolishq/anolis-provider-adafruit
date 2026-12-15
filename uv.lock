@@ -188,16 +188,16 @@ wheels = [
 
 [[package]]
 name = "adafruit-circuitpython-shtc3"
-version = "1.1.22"
+version = "1.1.23"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "adafruit-blinka" },
     { name = "adafruit-circuitpython-busdevice" },
     { name = "adafruit-circuitpython-register" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f9/39/25532d496b807d426e57fbe018720c63c29b4eb2f2b898d9db8e7f9e9d50/adafruit_circuitpython_shtc3-1.1.22.tar.gz", hash = "sha256:8fefe67622fef3fae45dce67083fbd7c38c7461becf1fe17a0f5866740128ba9", size = 24500, upload-time = "2026-04-23T21:06:49.339Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fe/d2/13dbdb841b16a85c2f1fa498c73fbb3fe9cd4c35ba677d7073b40f877953/adafruit_circuitpython_shtc3-1.1.23.tar.gz", hash = "sha256:6564df83c4ecbd057c2287d405afb0e31976a9eaf95c821a21add1fe6497ba15", size = 24573, upload-time = "2026-12-11T15:08:34.937Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/96/45/9a80b4034ce7ab0d337c030420b5f3a72895b284f13aacf7fa35c2809a89/adafruit_circuitpython_shtc3-1.1.22-py3-none-any.whl", hash = "sha256:d699b03afd8bfbd6d87364aca95483892bdc7fc6d46ea5b65f044169db71bf27", size = 6320, upload-time = "2026-04-23T21:06:48.499Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/51/abb87ff078c9030cda9bbbb00ab7f05834f4f311c4f8ded5d907335619df/adafruit_circuitpython_shtc3-1.1.23-py3-none-any.whl", hash = "sha256:4d82ae8cbd217207bda656f91bd78cfd8c0cc6da184c90adccf6961af485db86", size = 6338, upload-time = "2026-12-11T15:08:34.108Z" },
 ]
 
 [[package]]
@@ -319,7 +319,7 @@ requires-dist = [
     { name = "adafruit-circuitpython-pca9685", specifier = ">=3.4,<4" },
     { name = "adafruit-circuitpython-sht31d", specifier = ">=2.3,<3" },
     { name = "adafruit-circuitpython-sht4x", specifier = ">=1.0,<2" },
-    { name = "adafruit-circuitpython-shtc3", specifier = ">=1.1,<2" },
+    { name = "adafruit-circuitpython-shtc3", specifier = ">=1.1.23,<2" },
     { name = "adafruit-extended-bus", specifier = ">=1.0,<2" },
     { name = "anolis-protocol", extras = ["conformance"], marker = "extra == 'dev'", url = "https://github.com/anolishq/anolis-protocol/releases/download/v1.10.0/anolis_protocol-1.10.0-py3-none-any.whl" },
     { name = "anolis-provider-sdk", git = "https://github.com/anolishq/anolis-provider-sdk-python?rev=921808e93e13aa78d170d06adda206525048c6d2" },

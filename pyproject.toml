@@ -13,7 +13,7 @@ dependencies = [
     "adafruit-circuitpython-motor>=3.5,<4",
     "adafruit-circuitpython-pca9685>=3.4,<4",
     "adafruit-circuitpython-sht4x>=1.0,<2",
-    "adafruit-circuitpython-shtc3>=1.1,<2",
+    "adafruit-circuitpython-shtc3>=1.1.23,<2",
     "adafruit-extended-bus>=1.0,<2",
     # Blinka from 10.2 loads the drivers on a Raspberry Pi without its platform
     # libraries (gpiod, the Pi PWM library): digitalio and pwmio, which the

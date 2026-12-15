@@ -5,10 +5,14 @@ Driver: adafruit-circuitpython-shtc3. Its constructor wakes the chip, resets
 it and checks the chip id. The chip sleeps between measurements, which the
 driver handles.
 
-A reading whose CRC fails comes back from the driver as (None, None), with no
-error, and leaves the chip awake. The board reports it as a failed transfer, so
-the provider retries the board instead of passing on a missing value. Reported
-upstream: https://github.com/adafruit/Adafruit_CircuitPython_SHTC3/issues/24
+A reading whose CRC fails raises RuntimeError("Invalid CRC calculated") in the
+driver, which puts the chip back to sleep first; the board reports it as a
+failed transfer, so the provider retries the board rather than treating it as a
+provider fault. Before 1.1.23 the driver returned (None, None) instead, with no
+error, and left the chip awake
+(https://github.com/adafruit/Adafruit_CircuitPython_SHTC3/issues/24, fixed by
+https://github.com/adafruit/Adafruit_CircuitPython_SHTC3/pull/25), so the
+provider needs 1.1.23 or later.
 """
 
 from __future__ import annotations
@@ -54,9 +58,12 @@ class SHTC3(DeviceDriver):
         return FakeSHTC3()
 
     def read(self, signal_ids: list[str]) -> Mapping[str, Any]:
-        temperature, humidity = self._sensor.measurements
-        if temperature is None or humidity is None:
-            raise OSError(errno.EIO, "SHTC3 reading failed its CRC")
+        try:
+            temperature, humidity = self._sensor.measurements
+        except RuntimeError as err:
+            if str(err) != "Invalid CRC calculated":
+                raise
+            raise OSError(errno.EIO, f"SHTC3 reading failed its CRC: {err}") from err
         values = {"temperature": temperature, "relative_humidity": humidity}
         return {sid: float(values[sid]) for sid in signal_ids}
 
