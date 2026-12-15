@@ -74,13 +74,15 @@ def test_an_sht4x_whose_serial_fails_its_crc_is_refused() -> None:
         SHT4x(FakeI2C({0x44: chip}), 0x44)
 
 
-def test_the_shtc3_driver_returns_none_for_a_reading_that_fails_its_crc() -> None:
-    # Pins https://github.com/adafruit/Adafruit_CircuitPython_SHTC3/issues/24:
-    # when this fails, the driver raises instead and the board can rely on it.
+def test_the_shtc3_driver_raises_and_sleeps_on_a_reading_that_fails_its_crc() -> None:
+    # Pins the fix for https://github.com/adafruit/Adafruit_CircuitPython_SHTC3/issues/24
+    # (1.1.23): the board relies on this exception, and on its message.
     chip = GarbledSHTC3()
     sensor = adafruit_shtc3.SHTC3(FakeI2C({0x70: chip}))
     chip.on = True
-    assert sensor.measurements == (None, None)
+    with pytest.raises(RuntimeError, match="^Invalid CRC calculated$"):
+        sensor.measurements  # noqa: B018 - read for its CRC check
+    assert chip.asleep
 
 
 @pytest.mark.parametrize(("kind", "chip_class"), [("sht4x", GarbledSHT4x), ("shtc3", GarbledSHTC3)])

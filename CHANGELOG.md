@@ -12,6 +12,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and needs Adafruit Blinka 10.2 or later, which loads every driver on a Pi 4
   and a Pi 5 without them. Installing on Linux no longer needs a C compiler for
   the PWM library's source build.
+- The provider needs `adafruit-circuitpython-shtc3` 1.1.23 or later, whose
+  driver raises on an SHTC3 reading that fails its CRC instead of returning no
+  value, and puts the chip back to sleep. Such a reading still reports the
+  board unavailable and is retried.
 
 ## [0.3.0] - 2026-11-09
 
