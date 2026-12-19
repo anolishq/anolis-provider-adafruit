@@ -7,7 +7,7 @@ license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 dependencies = [
     # The Python provider SDK. Not on PyPI yet: pinned to a commit on its main branch.
-    "anolis-provider-sdk @ git+https://github.com/anolishq/anolis-provider-sdk-python@921808e93e13aa78d170d06adda206525048c6d2",
+    "anolis-provider-sdk @ git+https://github.com/anolishq/anolis-provider-sdk-python@b9f93a45fad31fb3d7fc6c4d1a9201441b7bd133",
     # Adafruit's drivers. They run on Linux through Adafruit Blinka, which they depend on.
     "adafruit-circuitpython-bme280>=2.6,<3",
     "adafruit-circuitpython-motor>=3.5,<4",

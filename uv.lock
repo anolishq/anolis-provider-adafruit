@@ -322,7 +322,7 @@ requires-dist = [
     { name = "adafruit-circuitpython-shtc3", specifier = ">=1.1.23,<2" },
     { name = "adafruit-extended-bus", specifier = ">=1.0,<2" },
     { name = "anolis-protocol", extras = ["conformance"], marker = "extra == 'dev'", url = "https://github.com/anolishq/anolis-protocol/releases/download/v1.10.0/anolis_protocol-1.10.0-py3-none-any.whl" },
-    { name = "anolis-provider-sdk", git = "https://github.com/anolishq/anolis-provider-sdk-python?rev=921808e93e13aa78d170d06adda206525048c6d2" },
+    { name = "anolis-provider-sdk", git = "https://github.com/anolishq/anolis-provider-sdk-python?rev=b9f93a45fad31fb3d7fc6c4d1a9201441b7bd133" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13" },
     { name = "pyinstaller", marker = "extra == 'freeze'", specifier = ">=6.10,<7" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
@@ -336,7 +336,7 @@ provides-extras = ["dev", "freeze"]
 [[package]]
 name = "anolis-provider-sdk"
 version = "0.1.0"
-source = { git = "https://github.com/anolishq/anolis-provider-sdk-python?rev=921808e93e13aa78d170d06adda206525048c6d2#921808e93e13aa78d170d06adda206525048c6d2" }
+source = { git = "https://github.com/anolishq/anolis-provider-sdk-python?rev=b9f93a45fad31fb3d7fc6c4d1a9201441b7bd133#b9f93a45fad31fb3d7fc6c4d1a9201441b7bd133" }
 dependencies = [
     { name = "anolis-protocol" },
     { name = "jsonschema" },

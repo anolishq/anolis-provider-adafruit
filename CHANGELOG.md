@@ -19,6 +19,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The workbench can import the provider's config schema. `--config-schema` left out
+  `provider_version`, which the workbench requires (anolishq/anolis-protocol#119).
 - An SHT4x reading reports only the driver's CRC failure as a failed transfer,
   as the SHTC3 does. Any other `RuntimeError` from the reading now surfaces as a
   provider fault instead of reporting the board unavailable and being retried.
