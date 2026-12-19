@@ -8,7 +8,7 @@ declaration plus a call into the driver Adafruit already maintains. On Linux the
 drivers run through [Adafruit Blinka](https://github.com/adafruit/Adafruit_Blinka),
 which they depend on.
 
-> **Status: v0.3.0.** It passes the anolis-protocol 1.10.0 conformance harness
+> **Status: v0.3.1.** It passes the anolis-protocol 1.10.0 conformance harness
 > at level 2 in mock mode, from source and as the frozen release binary, on
 > x86_64 and arm64. Which boards have run on real hardware, and on which
 > release: [Hardware support](https://anolishq.github.io/get-started/hardware).
@@ -116,7 +116,7 @@ components:
   providers:
     adafruit:
       repo: anolishq/anolis-provider-adafruit
-      version: "0.3.0"
+      version: "0.3.1"
 ```
 
 and give the runtime config an entry for it:
