@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A release includes a source tarball,
+  `anolis-provider-adafruit-<version>-source.tar.gz`, which the org's compatibility
+  matrix reads the conformance config from (anolishq/.github#156).
+
 ## [0.3.1] - 2026-12-19
 
 ### Changed
